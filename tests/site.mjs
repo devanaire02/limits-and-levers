@@ -35,7 +35,13 @@ for (const [W, H, z] of SIZES) {
   for (const ch of chapters) {
     await p.eval(`go('${ch}');present(true)`); await sleep(300);
     const n = await p.eval(`beatsFor('${ch}').length`);
-    for (let i = 1; i < n; i++) { await p.key('ArrowRight', { wait: 40 }); await sleep(950); }
+    const missed = [];
+    for (let i = 1; i < n; i++) {
+      const was = await p.eval(`state.beat`);
+      await p.key('ArrowRight', { wait: 40 }); await sleep(950);
+      if (await p.eval(`state.beat`) === was) missed.push(await p.eval(`'step '+state.beat+': lock '+lock+', present '+state.present+', focus '+document.activeElement.tagName`));
+    }
+    if (missed.length) console.log(`${W}x${H} at ${z * 100}%`, ch, 'key not taken at', missed.join('; '));
     const at = await p.eval(`state.beat`);
     if (n && at !== n) { bad++; console.log(`${W}x${H} at ${z * 100}%`, ch, `Present stopped at step ${at} of ${n}`); }
     await p.key('Escape'); await sleep(150);
