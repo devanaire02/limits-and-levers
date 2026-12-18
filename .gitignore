@@ -1,0 +1,4 @@
+.DS_Store
+node_modules/
+# working notes stay on this Mac
+CLAUDE.md

@@ -1,0 +1,11 @@
+[
+ ["default", ""],
+ ["all levers", "state.rmd.qlac.on=true;state.rmd.slow.on=true"],
+ ["none", "state.rmd.conv.on=false;state.rmd.qcd.on=false"],
+ ["older 78", "state.rmd.age=78;state.rmd.qlac.on=true;state.rmd.slow.on=true"],
+ ["85", "state.rmd.age=85;state.rmd.qlac.on=true"],
+ ["young small", "state.rmd.age=55;state.rmd.bal=400000"],
+ ["big", "state.rmd.bal=5000000;state.rmd.g=9;state.rmd.conv.amt=300000;state.rmd.qcd.amt=111000;state.rmd.qlac.on=true"],
+ ["born 1959", "state.rmd.age=67;state.rmd.g=2;state.rmd.slow.on=true"],
+ ["72 qcd only", "state.rmd.age=72;state.rmd.conv.on=false;state.rmd.bal=100000"]
+]

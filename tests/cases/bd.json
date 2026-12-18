@@ -1,0 +1,14 @@
+[
+ ["default", "state.fs='MFJ'"],
+ ["both", "state.fs='MFJ';state.backdoor.who='both';state.backdoor.pre.sp=60000"],
+ ["both clean spouse", "state.fs='MFJ';state.backdoor.who='both'"],
+ ["spouse only", "state.fs='MFJ';state.backdoor.who='sp';state.backdoor.pre.sp=150000"],
+ ["single", "state.fs='S'"],
+ ["small pre-tax", "state.fs='MFJ';state.backdoor.pre.you=1000"],
+ ["huge pre-tax", "state.fs='MFJ';state.backdoor.pre.you=1000000"],
+ ["clean", "state.fs='MFJ';state.backdoor.pre.you=0"],
+ ["direct open", "state.fs='MFJ';state.backdoor.inc.MFJ=150000"],
+ ["partial 50+", "state.fs='MFJ';state.backdoor.inc.MFJ=246000;state.backdoor.age.you=true"],
+ ["both 50+ both pre", "state.fs='MFJ';state.backdoor.who='both';state.backdoor.age={you:true,sp:true};state.backdoor.pre={you:450000,sp:12000};state.backdoor.inc.MFJ=600000"],
+ ["single tiny income", "state.fs='S';state.backdoor.inc.S=0;state.backdoor.pre.you=0"]
+]

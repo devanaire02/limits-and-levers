@@ -1,0 +1,11 @@
+[
+ ["default", "state.fs='MFJ'"],
+ ["single", "state.fs='S'"],
+ ["modest SS torpedo", "state.fs='MFJ';state.qcd.ss.MFJ=48000;state.qcd.oth.MFJ=20000;state.qcd.rmd.MFJ=30000;state.qcd.gift.MFJ=8000;state.qcd.item.MFJ=6000"],
+ ["gift over rmd", "state.fs='MFJ';state.qcd.rmd.MFJ=20000;state.qcd.gift.MFJ=60000"],
+ ["big itemizer", "state.fs='MFJ';state.qcd.item.MFJ=60000;state.qcd.gift.MFJ=40000;state.qcd.oth.MFJ=300000;state.qcd.rmd.MFJ=150000"],
+ ["max gift", "state.fs='MFJ';state.qcd.gift.MFJ=222000;state.qcd.rmd.MFJ=300000;state.qcd.oth.MFJ=400000"],
+ ["tiny", "state.fs='S';state.qcd.ss.S=20000;state.qcd.oth.S=0;state.qcd.rmd.S=5000;state.qcd.gift.S=1000;state.qcd.item.S=0"],
+ ["no SS", "state.fs='S';state.qcd.ss.S=0;state.qcd.oth.S=150000"],
+ ["zero rmd", "state.fs='MFJ';state.qcd.rmd.MFJ=0;state.qcd.gift.MFJ=5000"]
+]

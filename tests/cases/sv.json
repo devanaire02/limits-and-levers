@@ -1,0 +1,10 @@
+[
+ ["default", ""],
+ ["keep all", "state.survivor.penS=1;state.survivor.ss2=0"],
+ ["rich", "state.survivor={ss1:60000,ss2:50000,pen:150000,penS:0,int:200000,rmd:250000}"],
+ ["modest", "state.survivor={ss1:30000,ss2:15000,pen:0,penS:.5,int:5000,rmd:10000}"],
+ ["no ss", "state.survivor={ss1:0,ss2:0,pen:80000,penS:.75,int:40000,rmd:90000}"],
+ ["big rmd", "state.survivor={ss1:48000,ss2:30000,pen:0,penS:.5,int:60000,rmd:180000}"],
+ ["equal ss", "state.survivor={ss1:40000,ss2:40000,pen:60000,penS:1,int:30000,rmd:70000}"],
+ ["zero", "state.survivor={ss1:0,ss2:0,pen:0,penS:.5,int:0,rmd:0}"]
+]
