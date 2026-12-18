@@ -711,7 +711,7 @@ const FIG={
   simple:17500,simpleCatch:4000,simple6063:5250,
   ira:7500,iraCatch:1100,iraDed:{S:[83000,93000],MFJ:[133000,153000],sp:[250000,260000]},rothIra:{S:[158000,173000],MFJ:[250000,260000]},
   qcd:114000,qcdSplit:57000,qlac:220000,
-  hsa:{self:4500,fam:9000,catch:1000},fsa:null,
+  hsa:{self:4500,fam:9000,catch:1000},fsa:3500,
   med:{partB:209.40,partBDed:292,partADed:1776,partDOOP:2400,magiYear:2025,
        th:{S:[112000,141000,177000,212000,500000],MFJ:[224000,282000,354000,424000,750000]},
        B:[0,83.70,209.40,335.00,460.60,502.40],D:[0,15.40,39.70,64.00,88.30,96.40]},
@@ -747,7 +747,10 @@ function figMerge(f){
   for(const k of Object.keys(f.years)){
     const y=+k,v=f.years[k];
     if(!/^\d{4}$/.test(k)||y<2020||y>2100||!figYearOK(y,v))continue;
-    if(!FIG[y]||v.lastVerified>FIG[y].lastVerified){FIG[y]=v;changed=true;}
+    // The published file wins unless the copy here was checked later. On the same date it still wins,
+    // since a December correction can keep the date when only part of a year was re-checked.
+    const cur=FIG[y];
+    if(!cur||(v.lastVerified>=cur.lastVerified&&JSON.stringify(v)!==JSON.stringify(cur))){FIG[y]=v;changed=true;}
   }
   return changed;
 }
