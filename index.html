@@ -1595,7 +1595,7 @@ function drawIl(){
   renderIlSide(c);
 }
 function renderIlSide(c){
-  const Y=c.Y,pct=ilPct(c.rate);$('#ilH').textContent=`Illinois takes ${pct} less.`;
+  const Y=c.Y,pct=ilPct(c.rate);$('#ilH').innerHTML=`Illinois takes <b>${pct}</b> less.`;
   const row=p=>`<div class="mgr" data-b="6"><span>${p.name}<small>${p.ded?money(p.ded)+' deducted'+(p.ded<p.lim?' of '+money(p.lim):''):'Not deductible at this income'}</small></span><b>${dollars(p.ded*c.rate)}</b></div>`;
   $('#ilPanel').innerHTML=
    `<div data-b="1"><p class="pl">Going into the Roth</p><p class="pn m">${money(c.L)}</p><p class="ps">${c.two?c.ppl.map(p=>money(p.lim)).join(' + ')+' · ':''}the ${state.year} limit is ${money(Y.ira)}, or ${money(Y.ira+Y.iraCatch)} at 50+</p></div>`+
@@ -1744,7 +1744,7 @@ function drawBackdoor(){
 }
 function renderBackdoorSide(c){
   const Y=c.Y,P=c.ppl,anyP=c.hold.length>0;
-  $('#bdH').textContent=c.T>0?`Pre-tax IRA money makes ${money(c.T)} of it taxable.`:'Here it converts tax-free.';
+  $('#bdH').innerHTML=c.T>0?`Pre-tax IRA money makes <b>${money(c.T)}</b> of it taxable.`:'Here it converts tax-free.';
   const f8=p=>{const a=p.as,b=p.roll,has=p.P>0,d=v=>v.toFixed(3).replace(/^0/,'');
     const rows=[['1','After-tax contribution',money(a.l1),money(b.l1)],['6','IRAs on December 31',money(a.l6),money(b.l6)],['8','Converted',money(a.l8),money(b.l8)],
       ['9','Lines 6 + 8',money(a.l9),money(b.l9)],['10','After-tax share',d(a.l10),d(b.l10)],['11','Tax-free part',money(a.l11),money(b.l11)],
@@ -1870,7 +1870,7 @@ function drawRmd(){
 }
 function renderRmdSide(c){
   const Y=c.Y,b=c.base,f=c.fin,K=c.K,sumB=4+K,s=c.start;
-  const cut=b.first.rmd?Math.round((1-f.first.rmd/b.first.rmd)*100):0;$('#rmdH').textContent=K&&cut>0?`These levers make the first one ${cut}% smaller.`:'Some levers make it smaller.';
+  const cut=b.first.rmd?Math.round((1-f.first.rmd/b.first.rmd)*100):0;$('#rmdH').innerHTML=K&&cut>0?`These levers make the first one <b>${cut}% smaller</b>.`:'Some levers make it smaller.';
   const tr=(n,a,z)=>`<tr><td>${n}</td><td>${a}</td>${K?`<td class="g">${z}</td>`:''}</tr>`;
   $('#rmdPanel').innerHTML=
    `<div data-b="1"><p class="pl">RMDs start</p><p class="pn">${c.age<s?s:'Now'}</p><p class="ps">${c.age<s?`in ${c.yr} · born in ${c.born} · the first can wait until April 1, ${c.yr+1}, but then two land in one year`:`born in ${c.born} · each one is due by December 31`}</p></div>`+
@@ -1993,7 +1993,7 @@ function drawSurvivor(){
 }
 function renderSurvivorSide(c){
   const A=c.A,B=c.B,Y=c.Y,pc=x=>Math.round(x*100)+'%';
-  $('#svH').textContent=B.tax+B.irm>A.tax+A.irm?`Here the survivor owes ${money(B.tax+B.irm-A.tax-A.irm)} more a year.`:'The survivor can owe more.';
+  $('#svH').innerHTML=B.tax+B.irm>A.tax+A.irm?`Here the survivor owes <b>${money(B.tax+B.irm-A.tax-A.irm)}</b> more a year.`:'The survivor can owe more.';
   const tr=(n,a,b,cl)=>`<tr><td>${n}</td><td>${a}</td><td class="${cl||''}">${b}</td></tr>`;
   $('#svPanel').innerHTML=
    `<div data-b="2"><p class="pl">Income</p><p class="pn">${money(B.inc)}</p><p class="ps">from ${money(A.inc)} together · ${pc(c.drop)} less</p></div>`+
@@ -2122,7 +2122,7 @@ function drawQcd(){
 }
 function renderQcdSide(c){
   const Y=c.Y,A=c.A,B=c.B,ppl=c.mfj?'for two':'';
-  $('#qcdH').textContent=c.saveTax+c.saveIrm>0?`One way keeps ${money(c.saveTax+c.saveIrm)} more.`:'One way never reaches your income.';
+  $('#qcdH').innerHTML=c.saveTax+c.saveIrm>0?`One way keeps <b>${money(c.saveTax+c.saveIrm)}</b> more.`:'One way never reaches your income.';
   const tr=(n,a,b,cl)=>`<tr><td>${n}</td><td>${a}</td><td class="${cl||''}">${b}</td></tr>`;
   $('#qcdPanel').innerHTML=
    `<div data-b="1"><p class="pl">The gift</p><p class="pn m">${money(c.gift)}</p><p class="ps">${c.gift>=c.rmd?`more than the ${money(c.rmd)} RMD · `:`of a ${money(c.rmd)} RMD · `}a QCD can be up to ${money(Y.qcd)} per person in ${state.year}${c.mfj?', each from their own IRA':''}</p></div>`+
