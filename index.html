@@ -56,9 +56,10 @@ main{flex:1;display:flex;flex-direction:column;min-height:0;overflow:auto}
 .ch{display:none;flex:1;min-height:0}
 .ch.on{display:grid}
 .three.on{height:100%}
-.eyebrow{font-size:.74em;letter-spacing:.17em;text-transform:uppercase;color:var(--goldT);font-weight:600;margin:0 0 .9em}
+/* the kicker over each headline: the setup in gold capitals, the headline under it a plain statement */
+.eyebrow{display:flex;align-items:center;gap:1rem;font-size:clamp(15px,1.05vw,21px);font-stretch:118%;line-height:1.2;letter-spacing:.15em;text-transform:uppercase;color:var(--goldT);font-weight:500;margin:0 0 .75em}.eyebrow::before{content:"";flex:none;width:3rem;height:1.5px;background:currentColor}
 h1{font-family:Newsreader,serif;font-weight:300;font-size:clamp(30px,2.25vw,46px);line-height:1.12;margin:0 0 .6em;letter-spacing:-.005em}
-h1 em{color:var(--goldT);font-style:italic}
+h1 b{font-weight:500}
 
 .three{grid-template-columns:clamp(300px,23vw,430px) 1fr clamp(270px,19.5vw,370px)}
 body.presenting .three{grid-template-columns:0 1fr clamp(270px,19.5vw,370px)}
@@ -280,7 +281,7 @@ svg .mvs{transition:transform 1.1s var(--ease)}
 .drawer.on{transform:none;visibility:visible}
 .drawer.closing{visibility:visible}
 .dr-form{background:linear-gradient(180deg,#fbf8f1,#f2ebdd);overflow:auto;padding:clamp(20px,2.6vh,40px) clamp(18px,2vw,40px)}
-.dr-form .eyebrow{display:flex;justify-content:space-between;gap:1em}
+.dr-form .eyebrow{display:flex;justify-content:space-between;gap:1em;font-size:.74em;letter-spacing:.17em;font-weight:600;margin:0 0 .9em}.dr-form .eyebrow::before{display:none}
 .dr-form .eyebrow span{color:var(--muted);font-weight:400;letter-spacing:.08em;text-transform:none}
 .paper{background:#fff;border:1px solid rgba(23,23,23,.12);box-shadow:0 1px 2px rgba(0,0,0,.05),0 22px 44px -26px rgba(0,0,0,.3);padding:clamp(16px,2vh,28px) clamp(16px,1.6vw,30px);font-size:clamp(11.5px,.74vw,14.5px);color:#111;line-height:1.35;font-family:Archivo,Arial,sans-serif}
 .pp-head{display:flex;justify-content:space-between;font-size:.86em;line-height:1.3}
@@ -457,7 +458,7 @@ body.presenting footer{display:none}
 
 <header class="bar">
   <div class="mark"><b>A.A.I.</b><span>Research Intelligence</span></div>
-  <div class="title">Limits &amp; <em>Levers</em></div>
+  <div class="title">Limits &amp; levers</div>
   <div class="sp"></div>
   <div class="seg" id="yearSeg"></div>
   <div class="seg" id="fsSeg"><button data-fs="MFJ">Married</button><button data-fs="S">Single</button></div>
@@ -472,7 +473,7 @@ body.presenting footer{display:none}
     <div class="sheet-head">
       <div>
         <p class="eyebrow" id="sheetEyebrow"></p>
-        <h1>Every number that resets in January, <em>and what each one does.</em></h1>
+        <h1>Every number that resets in January, and what each one does.</h1>
       </div>
       <div class="sheet-meta" id="sheetMeta"></div>
     </div>
@@ -483,7 +484,7 @@ body.presenting footer{display:none}
   <section class="ch three" id="ch-stack">
     <div class="side">
       <p class="eyebrow">The stack</p>
-      <h1>Brackets start after your deductions, <em>and gains ride on top.</em></h1>
+      <h1>Brackets start after your deductions, and gains ride on top.</h1>
       <label class="ctl"><div class="ctl-top"><span class="ctl-l">Ordinary income</span><input type="text" id="ordV" inputmode="numeric"></div><input type="range" id="ord" min="0" max="700000" step="1000"><small class="ctl-n">Pension, IRA withdrawals, wages, taxable Social Security</small></label>
       <label class="ctl"><div class="ctl-top"><span class="ctl-l">Long-term gains &amp; qualified dividends</span><input type="text" id="gainsV" inputmode="numeric"></div><input type="range" id="gains" min="0" max="500000" step="1000"></label>
       <div class="ctl"><div class="ctl-top"><span class="ctl-l">65 or older</span></div><div class="chips" id="ageChips"><button class="chip" data-k="y65">You</button><button class="chip" data-k="s65">Spouse</button></div></div>
@@ -500,7 +501,7 @@ body.presenting footer{display:none}
   <section class="ch three" id="ch-irmaa">
     <div class="side">
       <p class="eyebrow">Medicare IRMAA</p>
-      <h1>Medicare's income surcharge comes in steps, <em>charged per person, by the month.</em></h1>
+      <h1>Medicare's income surcharge comes in steps, charged <b>per person</b>, by the month.</h1>
       <label class="ctl"><div class="ctl-top"><span class="ctl-l">Income (MAGI)</span><input type="text" id="magiV" inputmode="numeric"></div><input type="range" id="magi" min="0" max="900000" step="1000"><small class="ctl-n">Adjusted gross income plus tax-exempt interest</small></label>
       <div class="ctl" id="bothCtl"><div class="ctl-top"><span class="ctl-l">On Medicare</span></div><div class="chips" id="bothChips"><button class="chip" data-v="1">Both of us</button><button class="chip" data-v="0">One of us</button></div></div>
       <div class="notes" id="irmaaNotes"></div>
@@ -516,7 +517,7 @@ body.presenting footer{display:none}
   <section class="ch three" id="ch-mega">
     <div class="side">
       <p class="eyebrow">Mega backdoor Roth</p>
-      <h1>A 401(k) has two ceilings. <em>The mega backdoor lives under the higher one.</em></h1>
+      <h1>A 401(k) has <b>two ceilings</b>. The mega backdoor lives under the higher one.</h1>
       <div class="ctl"><div class="ctl-top"><span class="ctl-l">Age this year</span></div><div class="chips" id="megaAge"><button class="chip" data-v="u50">Under 50</button><button class="chip" data-v="50">50–59</button><button class="chip" data-v="60">60–63</button><button class="chip" data-v="64">64 or older</button></div></div>
       <label class="ctl"><div class="ctl-top"><span class="ctl-l">Pay</span><input type="text" id="payV" inputmode="numeric"></div><input type="range" id="pay" min="40000" max="500000" step="5000"><small class="ctl-n">Last year's pay is taken to be about the same</small></label>
       <label class="ctl"><div class="ctl-top"><span class="ctl-l">Employer contributions</span><input type="text" id="empV" inputmode="numeric"></div><input type="range" id="emp" min="0" max="25" step="0.5"><small class="ctl-n">Match and profit sharing, as a share of pay</small></label>
@@ -533,7 +534,7 @@ body.presenting footer{display:none}
   <section class="ch three" id="ch-magi">
     <div class="side">
       <p class="eyebrow">AGI &amp; MAGI</p>
-      <h1>Your return has one AGI. <em>Each rule measures it its own way.</em></h1>
+      <h1>Your return has one AGI. Each rule measures it its own way.</h1>
       <label class="ctl"><div class="ctl-top"><span class="ctl-l">Pensions, IRA withdrawals, wages</span><input type="text" id="mgOrdV" inputmode="numeric"></div><input type="range" id="mgOrd" min="0" max="600000" step="1000"></label>
       <label class="ctl"><div class="ctl-top"><span class="ctl-l">Social Security, a year</span><input type="text" id="mgSSV" inputmode="numeric"></div><input type="range" id="mgSS" min="0" max="130000" step="1000"><small class="ctl-n" id="mgSSn">Both of you, before Medicare premiums</small></label>
       <label class="ctl"><div class="ctl-top"><span class="ctl-l">Gains, dividends, taxable interest</span><input type="text" id="mgGainsV" inputmode="numeric"></div><input type="range" id="mgGains" min="0" max="500000" step="1000"></label>
@@ -555,7 +556,7 @@ body.presenting footer{display:none}
   <section class="ch three" id="ch-backdoor">
     <div class="side">
       <p class="eyebrow">Backdoor Roth</p>
-      <h1>A Roth through the back door. <em id="bdH">Clean only if the IRAs are empty on December 31.</em></h1>
+      <h1>A Roth through the back door. <span id="bdH">Clean only if the IRAs are empty on December 31.</span></h1>
       <div class="ctl" id="bdWhoCtl"><div class="ctl-top"><span class="ctl-l">Contributing</span></div><div class="chips" id="bdWho"><button class="chip" data-v="you">You</button><button class="chip" data-v="sp">Spouse</button><button class="chip" data-v="both">Both</button></div></div>
       <div class="ctl"><div class="ctl-top"><span class="ctl-l">50 or older</span></div><div class="chips" id="bdAge"><button class="chip" data-k="you">You</button><button class="chip" data-k="sp">Spouse</button></div></div>
       <label class="ctl"><div class="ctl-top"><span class="ctl-l">Income</span><input type="text" id="bdIncV" inputmode="numeric"></div><input type="range" id="bdInc" min="0" max="600000" step="5000"><small class="ctl-n">Before the conversion · decides whether the direct way in is open</small></label>
@@ -574,7 +575,7 @@ body.presenting footer{display:none}
   <section class="ch three" id="ch-rmd">
     <div class="side">
       <p class="eyebrow">Required minimum distributions</p>
-      <h1>The RMD grows every year. <em id="rmdH">Some levers make it smaller.</em></h1>
+      <h1>The RMD grows every year. <span id="rmdH">Some levers make it smaller.</span></h1>
       <label class="ctl"><div class="ctl-top"><span class="ctl-l">Age this year</span><input type="text" id="rAgeV" inputmode="numeric"></div><input type="range" id="rAge" min="55" max="85" step="1"><small class="ctl-n" id="rAgeN">Decides when RMDs start</small></label>
       <label class="ctl"><div class="ctl-top"><span class="ctl-l">Traditional IRA today</span><input type="text" id="rBalV" inputmode="numeric"></div><input type="range" id="rBal" min="100000" max="5000000" step="50000"><small class="ctl-n">Pre-tax IRAs and old 401(k)s, all together</small></label>
       <label class="ctl"><div class="ctl-top"><span class="ctl-l">Growth inside the IRA</span><input type="text" id="rGV" inputmode="decimal"></div><input type="range" id="rG" min="2" max="9" step="0.5"><small class="ctl-n">A steady rate a year, for the illustration</small></label>
@@ -596,7 +597,7 @@ body.presenting footer{display:none}
   <section class="ch three" id="ch-survivor">
     <div class="side">
       <p class="eyebrow">Survivor’s squeeze</p>
-      <h1>Less income, narrower brackets. <em id="svH">The survivor can owe more.</em></h1>
+      <h1>Less income, narrower brackets. <span id="svH">The survivor can owe more.</span></h1>
       <label class="ctl"><div class="ctl-top"><span class="ctl-l">Social Security, larger benefit</span><input type="text" id="sSs1V" inputmode="numeric"></div><input type="range" id="sSs1" min="0" max="65000" step="500"><small class="ctl-n">For the year · the survivor keeps this one</small></label>
       <label class="ctl"><div class="ctl-top"><span class="ctl-l">Social Security, smaller benefit</span><input type="text" id="sSs2V" inputmode="numeric"></div><input type="range" id="sSs2" min="0" max="65000" step="500"><small class="ctl-n">Stops at the first death</small></label>
       <label class="ctl"><div class="ctl-top"><span class="ctl-l">Pension</span><input type="text" id="sPenV" inputmode="numeric"></div><input type="range" id="sPen" min="0" max="200000" step="1000"><small class="ctl-n">For the year, while both are living</small></label>
@@ -616,7 +617,7 @@ body.presenting footer{display:none}
   <section class="ch three" id="ch-qcd">
     <div class="side">
       <p class="eyebrow">Qualified charitable distributions</p>
-      <h1>Same gift, same RMD. <em id="qcdH">One way never reaches your income.</em></h1>
+      <h1>Same gift, same RMD. <span id="qcdH">One way never reaches your income.</span></h1>
       <label class="ctl"><div class="ctl-top"><span class="ctl-l">Social Security</span><input type="text" id="qSSV" inputmode="numeric"></div><input type="range" id="qSS" min="0" max="130000" step="1000"><small class="ctl-n" id="qSSn">Both of you, for the year</small></label>
       <label class="ctl"><div class="ctl-top"><span class="ctl-l">Other income</span><input type="text" id="qOthV" inputmode="numeric"></div><input type="range" id="qOth" min="0" max="400000" step="1000"><small class="ctl-n">Pensions, interest, dividends, other withdrawals</small></label>
       <label class="ctl"><div class="ctl-top"><span class="ctl-l">RMD this year</span><input type="text" id="qRmdV" inputmode="numeric"></div><input type="range" id="qRmd" min="0" max="300000" step="1000"><small class="ctl-n">From traditional IRAs</small></label>
@@ -634,7 +635,7 @@ body.presenting footer{display:none}
   <section class="ch three" id="ch-il">
     <div class="side">
       <p class="eyebrow">Illinois two-step</p>
-      <h1>Same Roth, same federal tax. <em id="ilH">Illinois takes 4.95% less.</em></h1>
+      <h1>Same Roth, same federal tax. <span id="ilH">Illinois takes 4.95% less.</span></h1>
       <div class="ctl" id="ilWhoCtl"><div class="ctl-top"><span class="ctl-l">Contributing</span></div><div class="chips" id="ilWho"><button class="chip" data-v="you">You</button><button class="chip" data-v="sp">Spouse</button><button class="chip" data-v="both">Both</button></div></div>
       <div class="ctl"><div class="ctl-top"><span class="ctl-l">Covered by a plan at work</span></div><div class="chips" id="ilCov"><button class="chip" data-k="you">You</button><button class="chip" data-k="sp">Spouse</button></div><small class="ctl-n">A 401(k), 403(b), pension or SIMPLE, any part of the year</small></div>
       <div class="ctl"><div class="ctl-top"><span class="ctl-l">50 or older</span></div><div class="chips" id="ilAge"><button class="chip" data-k="you">You</button><button class="chip" data-k="sp">Spouse</button></div></div>
