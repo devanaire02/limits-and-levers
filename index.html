@@ -440,6 +440,12 @@ body.presenting footer{display:none}
   #ch-qcd .f8 td,#ch-qcd .f8 th{padding-top:.18em;padding-bottom:.18em}
   #ch-qcd .src{font-size:8px;line-height:1.35}
 }
+/* back to the page that opens every tool */
+.alltools{display:inline-flex;align-items:center;gap:.55rem;flex:none;margin-right:auto;padding:.6rem .95rem .6rem .85rem;border:1px solid rgba(220,188,124,.38);font:400 .92rem/1.1 Archivo,sans-serif;font-stretch:100%;letter-spacing:0;text-transform:none;white-space:nowrap;text-decoration:none;color:rgba(255,253,248,.84);transition:color .25s,border-color .25s}
+.alltools::before{content:"";width:.45rem;height:.45rem;border:solid #dcbc7c;border-width:0 0 1.5px 1.5px;transform:rotate(45deg)}
+.alltools:hover{color:#fffdf8;border-color:#dcbc7c}.alltools:focus-visible{outline:1px solid #dcbc7c;outline-offset:4px}
+body.presenting .alltools,body.present .alltools{display:none}@media print{.alltools{display:none!important}}
+.alltools{margin-right:0;padding:.5rem .8rem .5rem .7rem;font-size:.86em}
 </style>
 </head>
 <body>
@@ -458,6 +464,7 @@ body.presenting footer{display:none}
 
 <header class="bar">
   <a class="mark" id="homeLink" href="#" aria-label="Back to the start"><b>A.A.I.</b><span>Research Intelligence</span></a>
+  <a class="alltools" href="https://devanaire02.github.io/aai-research-intelligence/">All tools</a>
   <div class="title">Limits &amp; levers</div>
   <div class="sp"></div>
   <div class="seg" id="yearSeg"></div>
