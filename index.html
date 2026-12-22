@@ -29,6 +29,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
 /* ---------- top bar ---------- */
 .bar{background:var(--onyx);color:#fff;display:flex;align-items:center;gap:clamp(14px,1.6vw,30px);padding:0 var(--pad);height:clamp(54px,4.4vh,66px);flex:none}
 .mark{display:flex;align-items:baseline;gap:.7em;white-space:nowrap;color:inherit;text-decoration:none;cursor:pointer}a.mark:focus-visible{outline:1px solid var(--goldO);outline-offset:5px}
+.mark .seal{width:2.5rem;height:2.5rem;flex:none;align-self:center;overflow:visible;margin-right:calc(.9rem - .7em)}.mark .seal path{fill:none;stroke:var(--goldO);stroke-width:.9;vector-effect:non-scaling-stroke}
 .mark b{font-family:Newsreader,serif;font-weight:400;letter-spacing:.18em;color:var(--goldO);font-size:1.12em}
 .mark span{font-size:.72em;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.62)}
 .title{font-family:Newsreader,serif;font-weight:300;font-size:1.45em;white-space:nowrap}
@@ -463,7 +464,7 @@ body.presenting .alltools,body.present .alltools{display:none}@media print{.allt
 </svg>
 
 <header class="bar">
-  <a class="mark" id="homeLink" href="#" aria-label="Back to the start"><b>A.A.I.</b><span>Research Intelligence</span></a>
+  <a class="mark" id="homeLink" href="#" aria-label="Back to the start"><svg class="seal" id="seal" viewBox="-52 -52 104 104" aria-hidden="true"></svg><b>A.A.I.</b><span>Research Intelligence</span></a>
   <a class="alltools" href="https://devanaire02.github.io/aai-research-intelligence/">All tools</a>
   <div class="title">Limits &amp; levers</div>
   <div class="sp"></div>
@@ -2164,6 +2165,8 @@ function beatsFor(id){
   if(id==='sheet')return sheetGroups(state.year,state.fs).map(g=>g.t+': '+g.items.slice(0,2).map(i=>i.l.toLowerCase()+' '+showV(i)).join(', ')+'.');
   return [];
 }
+/* the seal: three rosette rings, as on every A.A.I. page */
+document.getElementById('seal').innerHTML=[[46,12],[36,12],[26,12]].map(([r,n],q)=>{let d='';for(let k=0;k<=720;k++){const a=k/720*Math.PI*2,z=r+5*Math.cos(n*a+q*Math.PI);d+=(k?'L':'M')+(z*Math.cos(a)).toFixed(1)+' '+(z*Math.sin(a)).toFixed(1);}return `<path d="${d}"/>`;}).join('');
 document.addEventListener('click',e=>{const h=e.target.closest('#homeLink');if(!h)return;e.preventDefault();if(state.present)present(false);go(CH[0].id);h.blur();});
 function go(id){state.ch=id;if(state.present)state.beat=1;render();window.scrollTo(0,0);}
 function renderTabs(){
