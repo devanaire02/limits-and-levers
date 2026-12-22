@@ -28,7 +28,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
 
 /* ---------- top bar ---------- */
 .bar{background:var(--onyx);color:#fff;display:flex;align-items:center;gap:clamp(14px,1.6vw,30px);padding:0 var(--pad);height:clamp(54px,4.4vh,66px);flex:none}
-.mark{display:flex;align-items:baseline;gap:.7em;white-space:nowrap}
+.mark{display:flex;align-items:baseline;gap:.7em;white-space:nowrap;color:inherit;text-decoration:none;cursor:pointer}a.mark:focus-visible{outline:1px solid var(--goldO);outline-offset:5px}
 .mark b{font-family:Newsreader,serif;font-weight:400;letter-spacing:.18em;color:var(--goldO);font-size:1.12em}
 .mark span{font-size:.72em;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.62)}
 .title{font-family:Newsreader,serif;font-weight:300;font-size:1.45em;white-space:nowrap}
@@ -457,7 +457,7 @@ body.presenting footer{display:none}
 </svg>
 
 <header class="bar">
-  <div class="mark"><b>A.A.I.</b><span>Research Intelligence</span></div>
+  <a class="mark" id="homeLink" href="#" aria-label="Back to the start"><b>A.A.I.</b><span>Research Intelligence</span></a>
   <div class="title">Limits &amp; levers</div>
   <div class="sp"></div>
   <div class="seg" id="yearSeg"></div>
@@ -2157,6 +2157,7 @@ function beatsFor(id){
   if(id==='sheet')return sheetGroups(state.year,state.fs).map(g=>g.t+': '+g.items.slice(0,2).map(i=>i.l.toLowerCase()+' '+showV(i)).join(', ')+'.');
   return [];
 }
+document.addEventListener('click',e=>{const h=e.target.closest('#homeLink');if(!h)return;e.preventDefault();if(state.present)present(false);go(CH[0].id);h.blur();});
 function go(id){state.ch=id;if(state.present)state.beat=1;render();window.scrollTo(0,0);}
 function renderTabs(){
   $('#tabs').innerHTML=CH.map(c=>`<button class="tab${c.id===state.ch?' on':''}${c.soon?' soon':''}" ${c.soon?'title="In the full build"':`data-go="${c.id}"`}>${c.label}</button>`).join('');
